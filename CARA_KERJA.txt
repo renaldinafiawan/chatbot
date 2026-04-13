@@ -1,0 +1,319 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    🤖 CARA KERJA CHATBOT TELEGRAM 🤖                         ║
+║                         (Diagram & Penjelasan)                               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ALUR KERJA CHATBOT - FLOW CHART                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+                              📱 USER DI TELEGRAM
+                                      │
+                                      ▼
+                         👤 "Halo, berapa harga popok?"
+                                      │
+                         (Pesan dikirim ke server Telegram)
+                                      │
+                                      ▼
+                      ┌─────────────────────────────────┐
+                      │  TELEGRAM SERVER (Cloud)        │
+                      │  (Menerima pesan dari user)     │
+                      └─────────────────────────────────┘
+                                      │
+                                      ▼
+                      ┌─────────────────────────────────┐
+                      │  BOT KAMU (chatbot.py)          │
+                      │  (Running di komputer kamu)     │
+                      │  - Mendengarkan pesan           │
+                      │  - Memproses pertanyaan         │
+                      └─────────────────────────────────┘
+                                      │
+                                      ▼
+                      ┌─────────────────────────────────┐
+                      │  SYSTEM PROMPT                  │
+                      │  "Kamu adalah admin toko bayi.."│
+                      │  (Karakter & Kepribadian Bot)   │
+                      └─────────────────────────────────┘
+                                      │
+                                      ▼
+                      ┌─────────────────────────────────┐
+                      │  GEMINI AI (Google)             │
+                      │  (Cloud Computing)              │
+                      │  - Berpikir                     │
+                      │  - Menganalisis pertanyaan      │
+                      │  - Memberikan jawaban           │
+                      └─────────────────────────────────┘
+                                      │
+                                      ▼
+                      ┌─────────────────────────────────┐
+                      │  BOT KAMU                       │
+                      │  (Menerima jawaban dari Gemini) │
+                      └─────────────────────────────────┘
+                                      │
+                                      ▼
+                      ┌─────────────────────────────────┐
+                      │  TELEGRAM SERVER                │
+                      │  (Mengirim jawaban)             │
+                      └─────────────────────────────────┘
+                                      │
+                                      ▼
+                         "Popok Pampers Rp 45.000-150.000"
+                         "Gratis ongkir untuk pembelian 
+                          di atas Rp 100.000"
+                                      │
+                                      ▼
+                              📱 USER MELIHAT REPLY
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KOMPONEN-KOMPONEN UTAMA                                                     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+1️⃣  TELEGRAM (Aplikasi Chat)
+    ├─ Tempat user dan bot bertemu
+    ├─ User mengirim pertanyaan
+    ├─ Bot mengirim jawaban
+    └─ Server: Dikelola oleh Telegram (Cloud)
+
+2️⃣  BOT KAMU (chatbot.py)
+    ├─ Program yang kamu buat
+    ├─ Berjalan di komputer kamu
+    ├─ Listening ke Telegram API
+    ├─ Mengirim pesan ke Gemini
+    ├─ Menerima jawaban dari Gemini
+    └─ Mengirim balik ke Telegram
+
+3️⃣  GEMINI AI (Google)
+    ├─ Kecerdasan Buatan
+    ├─ Berpikir seperti manusia
+    ├─ Memahami pertanyaan
+    ├─ Memberikan jawaban yang relevan
+    ├─ Diakses via API (Internet)
+    └─ Gratis untuk usage terbatas
+
+4️⃣  SYSTEM PROMPT (Kepribadian Bot)
+    ├─ Instruksi untuk Gemini
+    ├─ Mengatakan siapa bot itu
+    ├─ Apa yang bot ketahui
+    ├─ Bagaimana bot harus berbicara
+    └─ Apa yang boleh/tidak boleh dilakukan
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TIMELINE PERCAKAPAN SATU PERTANYAAN                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+⏱️  T=0ms       📱 User mengetik: "Halo bot!"
+
+⏱️  T=100ms     🚀 Telegram mengirim pesan ke server
+                (Process tergantung kecepatan internet)
+
+⏱️  T=200ms     📨 Bot kamu menerima pesan di CMD
+                (Polling - bot terus cek "ada pesan baru gak?")
+
+⏱️  T=250ms     🧠 Bot kirim ke Gemini AI:
+                - System Prompt (siapa bot)
+                - Pesan dari user
+                - Generation config (temperature, max tokens)
+
+⏱️  T=1000ms ⏱️ GEMINI THINKING...
+        - Membaca system prompt
+        - Memahami pesan user
+        - Generate jawaban
+        - (Estimasi: 1-3 detik)
+
+⏱️  T=2500ms    💡 Gemini memberikan jawaban
+
+⏱️  T=2600ms    ✅ Bot kamu menerima jawaban
+
+⏱️  T=2700ms    📤 Bot kirim jawaban ke Telegram
+
+⏱️  T=2800ms    🎉 User melihat jawaban!
+
+TOTAL TIME: ~3 DETIK (tergantung internet & kompleksitas pertanyaan)
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ CONTOH PERCAKAPAN LENGKAP                                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ PERCAKAPAN DI TELEGRAM                                               ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+👤 User (14:30):
+"Admin, produk apa saja yang dijual di toko?"
+
+🤖 Bot (14:30):
+"🎉 Halo! Terima kasih sudah tanya!
+
+Kami menjual berbagai produk bayi pilihan:
+
+📦 KATEGORI PRODUK:
+1. Popok & Celana Bayi (Pampers, Merries, Huggies)
+2. Sepedan & Dot Bayi
+3. Botol Susu & Warmer
+4. Baju Bayi & Perlengkapan
+5. Mainan Edukatif Bayi
+6. Perlengkapan Mandi Bayi
+7. Vitamin & Suplemen Aman
+
+🎁 PLUS: Gratis ongkir untuk pembelian Rp 100.000+
+
+Ada yang spesifik yang dicari? Saya siap bantu! 😊"
+
+👤 User (14:32):
+"Berapa harga popok pampers?"
+
+🤖 Bot (14:32):
+"📊 HARGA POPOK PAMPERS:
+
+🌟 Pampers Premium Care:
+- Size S (Newborn 0-5kg): Rp 45.000/pack
+- Size M (5-10kg): Rp 55.000/pack
+- Size L (9-14kg): Rp 65.000/pack
+
+🌟 Pampers Swaddlers:
+- Size S: Rp 50.000/pack
+- Size M: Rp 60.000/pack
+
+⏰ TREN HARGA: Harga bisa naik turun sesuai promo
+
+🎁 PROMO HARI INI:
+- Beli 2 dapat 1 gratis! (untuk tipe tertentu)
+- Diskon 20% untuk semua popok
+
+👉 Mau pesan sekarang? Ketik /pesan atau hubungi WA kami!"
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ YANG TERJADI DI BACKEND                                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+[14:30:00] ✅ Bot menerima pesan: "Admin, produk apa saja...?"
+
+[14:30:01] 📤 Data yang dikirim ke Gemini:
+           ├─ System Prompt: "Kamu admin toko bayi..."
+           ├─ User Message: "Admin, produk apa saja...?"
+           ├─ Temperature: 0.7
+           └─ Max Tokens: 500
+
+[14:30:02] 🧠 Gemini sedang berpikir...
+           ├─ Parse pesan user → "Tanya list produk"
+           ├─ Konsultasi system prompt → "Toko bayi"
+           ├─ Generate jawaban → "Kami jual..."
+           └─ Format dengan emoji → Lebih menarik
+
+[14:30:03] ✅ Gemini kirim jawaban kembali
+
+[14:30:04] 📥 Bot menerima jawaban dari Gemini
+
+[14:30:05] ✅ Bot kirim ke Telegram Server
+
+[14:30:06] ✅ User lihat di Telegram!
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ TEKNOLOGI YANG DIGUNAKAN                                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│ Library/Tools yang Digunakan:                                            │
+├──────────────────────────────────────────────────────────────────────────┤
+│                                                                          │
+│ 1. Python 3.11+                                                        │
+│    └─ Bahasa pemrograman yang digunakan                               │
+│                                                                          │
+│ 2. python-telegram-bot (PTB)                                           │
+│    └─ Library untuk connect dengan Telegram API                       │
+│    └─ Fitur: handle command, message, callback query, dll             │
+│                                                                          │
+│ 3. google-generativeai                                                 │
+│    └─ Library untuk akses Gemini AI                                   │
+│    └─ Fitur: generate content, set configuration, dll                 │
+│                                                                          │
+│ 4. asyncio (Built-in Python)                                           │
+│    └─ Untuk menjalankan multiple tasks secara concurrent              │
+│    └─ Bot bisa handle banyak user sekaligus!                          │
+│                                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KEAMANAN & PRIVACY                                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+🔐 TOKEN BOT:
+   ├─ Hanya kamu yg boleh tahu
+   ├─ Jangan share ke orang lain
+   ├─ Jika bocor, orang bisa kontrol bot kamu
+   ├─ SEGERA buat bot baru kalau TOKEN hilang
+   └─ Di-store di file chatbot.py (LOCAL)
+
+🔐 API KEY GEMINI:
+   ├─ Sudah disediakan (gratis)
+   ├─ Bisa di-use oleh banyak orang (shared key)
+   ├─ Tapi jangan hardcode di production
+   ├─ Lebih baik env variable
+   └─ Google track usage (untuk limit free tier)
+
+🔐 DATA USER:
+   ├─ Apa yang user tanyakan disimpan?
+   │  └─ Default: TIDAK disimpan (stateless)
+   ├─ Bisa ditambah logging kalau mau
+   ├─ Telegram simpan pesan di server mereka
+   └─ Privacy Policy harus jelas
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ SKALABILITAS - BERAPA BANYAK USER?                                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+📊 DENGAN SETUP INI:
+
+✅ 1-10 User sekaligus:     LANCAR (desktop/laptop biasa)
+✅ 10-100 User sekaligus:   LANCAR (tergantung internet)
+⚠️  100-1000 User sekaligus: BUTUH UPGRADE
+❌ 1000+ User sekaligus:    BUTUH SERVER KHUSUS
+
+🔧 UPGRADE KE PRODUCTION:
+   ├─ Deploy ke VPS (Virtual Private Server)
+   ├─ Atau Cloud (AWS, Google Cloud, Heroku)
+   ├─ Setup database untuk store chat history
+   ├─ Implement rate limiting
+   └─ Monitoring & logging system
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ KESIMPULAN                                                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+🎯 RINGKAS:
+   1. User tanya di Telegram
+   2. Telegram → Bot kamu (via API)
+   3. Bot → Gemini AI (via API)
+   4. Gemini → Bot (dengan jawaban)
+   5. Bot → Telegram (kirim jawaban)
+   6. Telegram → User (lihat jawaban)
+   7. Selesai dalam ~2-3 detik!
+
+✨ MAGIC:
+   - Semuanya terjadi realtime
+   - User tidak tau there's an AI di backend
+   - Bot kelihatannya "cerdas" karena Gemini
+   - Kamu hanya "jembatan" antar layanan
+
+🚀 NEXT LEVEL:
+   - Tambah database (MongoDB, SQLite, PostgreSQL)
+   - Simpan chat history
+   - Analytics & insights
+   - Multiple AI models
+   - Payment integration
+   - Dan banyak lagi!
+
+
+🎓 "Kamu baru saja build sistem yang mirip dengan yang digunakan
+    perusahaan besar! Bedanya hanya skala dan infrastructure.
+    Keep learning! 🚀"
+
+═════════════════════════════════════════════════════════════════════════════

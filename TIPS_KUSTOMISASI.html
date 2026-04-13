@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎨 Tips & Trik Kustomisasi Bot</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 4px solid #667eea;
+        padding-bottom: 20px;
+      }
+
+      h1 {
+        color: #667eea;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+
+      .section {
+        margin: 40px 0;
+        padding: 30px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        border-radius: 10px;
+        border-left: 5px solid #667eea;
+      }
+
+      .section h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+      }
+
+      .section h3 {
+        color: #764ba2;
+        margin-top: 20px;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+      }
+
+      .code-example {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        overflow-x: auto;
+        font-family: "Courier New", monospace;
+        font-size: 0.9em;
+        border-left: 4px solid #667eea;
+        line-height: 1.4;
+      }
+
+      .tab {
+        margin-left: 20px;
+      }
+
+      .example-box {
+        background: white;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border-left: 4px solid #764ba2;
+      }
+
+      .example-box h4 {
+        color: #764ba2;
+        margin-bottom: 10px;
+      }
+
+      .before-after {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin: 20px 0;
+      }
+
+      .before,
+      .after {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 4px solid #dc3545;
+      }
+
+      .after {
+        border-left-color: #28a745;
+      }
+
+      .before h4,
+      .after h4 {
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .before h4 {
+        color: #dc3545;
+      }
+
+      .after h4 {
+        color: #28a745;
+      }
+
+      .tip {
+        background: #d1ecf1;
+        border-left: 4px solid #17a2b8;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+      }
+
+      .warning {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+      }
+
+      .success {
+        background: #d4edda;
+        border-left: 4px solid #28a745;
+        padding: 15px;
+        margin: 15px 0;
+        border-radius: 5px;
+      }
+
+      .command {
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-family: "Courier New", monospace;
+        word-break: break-all;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      table th,
+      table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+
+      table th {
+        background: #667eea;
+        color: white;
+      }
+
+      table tr:hover {
+        background: #f5f5f5;
+      }
+
+      .highlight {
+        background-color: #fff78f;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 20px;
+        border-top: 2px solid #ddd;
+        color: #666;
+      }
+
+      @media (max-width: 768px) {
+        .before-after {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎨 Tips & Trik Kustomisasi Bot</h1>
+        <p style="color: #666; font-size: 1.1em">
+          Buat Bot Sesuai Keinginanmu!
+        </p>
+      </header>
+
+      <!-- BAGIAN 1: MENGUBAH KARAKTER BOT -->
+      <div class="section">
+        <h2>🤖 1. Mengubah Karakter Bot (AI Personality)</h2>
+
+        <p>
+          Bagian paling penting dari chatbot adalah SYSTEM PROMPT - ini adalah
+          "otak" yang memberi tahu bot bagaimana dia harus bertindak.
+        </p>
+
+        <h3>Konsep Dasar</h3>
+        <p>SYSTEM PROMPT adalah instruksi untuk Gemini AI yang mengatakan:</p>
+        <ul style="margin-left: 20px; margin-top: 10px">
+          <li>Siapa diri bot itu</li>
+          <li>Apa yang bot ketahui</li>
+          <li>Bagaimana bot harus berbicara</li>
+          <li>Apa yang boleh dan tidak boleh bot lakukan</li>
+        </ul>
+
+        <div class="example-box">
+          <h4>📍 Lokasi SYSTEM PROMPT di File chatbot.py:</h4>
+          <div class="command">Line 65-140: SYSTEM_PROMPT = """..."""</div>
+        </div>
+
+        <h3>Contoh Kustomisasi #1: Jadikan Admin Toko Mainan</h3>
+
+        <div class="before-after">
+          <div class="before">
+            <h4>❌ SEBELUM (Default - Toko Bayi)</h4>
+            <div class="code-example">
+              SYSTEM_PROMPT = """ Kamu adalah Admin Toko Online Bayi... Kami
+              jual: popok bayi, dot, botol susu... """
+            </div>
+          </div>
+          <div class="after">
+            <h4>✅ SESUDAH (Toko Mainan)</h4>
+            <div class="code-example">
+              SYSTEM_PROMPT = """ Kamu adalah Admin Toko Mainan Online yang
+              ceria dan ramah. 🎮 TENTANG TOKO: - Nama: "Toko Mainan Edukatif" -
+              Kami jual: robot, puzzle, LEGO, action figure, board game, boneka
+              - Spesial: Diskon 15% untuk mainan edukatif - Pengiriman: Same day
+              ke Jakarta """
+            </div>
+          </div>
+        </div>
+
+        <h3>Contoh Kustomisasi #2: Jadikan Customer Service Restoran</h3>
+
+        <div class="example-box">
+          <h4>🍕 Setup Restoran Pizza</h4>
+          <div class="code-example">
+            SYSTEM_PROMPT = """ Kamu adalah Admin Restoran Pizza "Slice Heaven"!
+            🍕 MENU KAMI: 1. Margherita Pizza - Rp 75.000 2. Pepperoni - Rp
+            85.000 3. Hawaiian - Rp 90.000 ⏰ JAM BUKA: 11:00 - 23:00 📞 Telp:
+            021-1234-5678 🏠 Lokasi: Jl. Merdeka No. 42 Gaya: Ramah, fun,
+            menyukai pizza! """
+          </div>
+        </div>
+
+        <h3>Contoh Kustomisasi #3: Jadikan Guru AI</h3>
+
+        <div class="example-box">
+          <h4>📚 Setup Guru Matematika</h4>
+          <div class="code-example">
+            SYSTEM_PROMPT = """ Kamu adalah Guru Matematika yang sabar dan ramah
+            untuk siswa SD! 📚 KEAHLIAN: - Mengajar: Penjumlahan, Pengurangan,
+            Perkalian, Pembagian - Metode: Mudah dipahami, pakai contoh
+            kehidupan nyata - Target: Siswa SD (mudah!) 🎯 GAYA MENGAJAR: - Suka
+            pakai emoji - Selalu ajarkan dengan cerita - Setiap jawaban ada yang
+            bisa dipelajari - Jangan pernah membuat siswa putus asa """
+          </div>
+        </div>
+
+        <div class="tip">
+          <strong>💡 TIP:</strong> Semakin detail SYSTEM PROMPT kamu, semakin
+          baik bot memahami rolenya. Tambahkan: <br />✓ Kepribadian bot <br />✓
+          Pengetahuan spesifik (produk, layanan, dll) <br />✓ Cara berbicara
+          (formal/informal, emoji, dll) <br />✓ Batasan (apa yang boleh dan
+          tidak boleh)
+        </div>
+
+        <div class="warning">
+          <strong>⚠️ JANGAN LUPA:</strong>
+          <br />1. Setelah mengubah SYSTEM PROMPT <br />2. SIMPAN file (Ctrl +
+          S) <br />3. RESTART bot (tutup dan jalankan lagi) <br />4. Test di
+          Telegram!
+        </div>
+      </div>
+
+      <!-- BAGIAN 2: MENGUBAH PESAN SAMBUTAN -->
+      <div class="section">
+        <h2>👋 2. Mengubah Pesan Sambutan (/start)</h2>
+
+        <p>
+          Pesan sambutan adalah pesan pertama yang dilihat user saat menekan
+          /start. Membuat pesan sambutan yang menarik sangat penting!
+        </p>
+
+        <h3>Lokasi Kode</h3>
+        <div class="command">Line 200-225: Fungsi async def start()</div>
+
+        <h3>Contoh Perubahan</h3>
+
+        <div class="before-after">
+          <div class="before">
+            <h4>❌ SEBELUM (Default)</h4>
+            <div class="code-example">
+              pesan_sambutan = f""" 🎉 Selamat datang! Ada yang bisa kami bantu?
+              """
+            </div>
+          </div>
+          <div class="after">
+            <h4>✅ SESUDAH (Lebih Menarik)</h4>
+            <div class="code-example">
+              pesan_sambutan = f""" 🎉 SELAMAT DATANG! 🎉 Halo {nama_pengguna}
+              👋 Ini adalah Toko Mainan Terbaik di Kota! 🎮 Kami punya: ✅
+              Ribuan mainan pilihan ✅ Harga terjangkau ✅ Pengiriman cepat 🎁
+              BONUS: Gratis ongkir pembelian hari ini! Ada yang bisa kami bantu?
+              😊 """
+            </div>
+          </div>
+        </div>
+
+        <h3>Tambahan: Menambah Tombol Menu</h3>
+
+        <p>
+          Kamu bisa menambah tombol yang membuat user lebih mudah berinteraksi:
+        </p>
+
+        <div class="example-box">
+          <h4>📌 Contoh Kode Tombol (Advanced)</h4>
+          <p style="color: #666; font-style: italic">
+            * Ini memerlukan modifikasi lebih lanjut, tapi konsepnya mirip
+          </p>
+          <div class="code-example">
+            keyboard = [ ["📦 Lihat Produk", "💰 Harga"], ["❓ FAQ", "📞 Hubungi
+            Kami"] ]
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN 3: MENAMBAH FITUR -->
+      <div class="section">
+        <h2>✨ 3. Menambah Command Baru</h2>
+
+        <p>
+          Setiap command dimulai dengan slash: /start, /help, /kontak, dll. Kamu
+          bisa menambah command sendiri!
+        </p>
+
+        <h3>Struktur Command</h3>
+
+        <table>
+          <tr>
+            <th>Bagian</th>
+            <th>Penjelasan</th>
+            <th>Contoh</th>
+          </tr>
+          <tr>
+            <td><strong>async def</strong></td>
+            <td>Deklarasi fungsi async (mode jalankan di background)</td>
+            <td>async def promo()</td>
+          </tr>
+          <tr>
+            <td><strong>update, context</strong></td>
+            <td>Parameter yang berisi info about user</td>
+            <td>update.message.text</td>
+          </tr>
+          <tr>
+            <td><strong>send_message</strong></td>
+            <td>Mengirim pesan ke user</td>
+            <td>send_message(chat_id, text)</td>
+          </tr>
+          <tr>
+            <td><strong>add_handler</strong></td>
+            <td>Daftarkan command terhadap bot</td>
+            <td>CommandHandler("promo", promo)</td>
+          </tr>
+        </table>
+
+        <h3>Contoh: Menambah Command /about</h3>
+
+        <div class="example-box">
+          <h4>📝 Langkah 1: Buat Fungsi</h4>
+          <div class="code-example">
+            async def about_command(update: Update, context:
+            ContextTypes.DEFAULT_TYPE): """Informasi tentang toko""" about_text
+            = """ 📖 TENTANG TOKO KAMI: Toko Mainan Online Berkah didirikan
+            tahun 2020 untuk membahagiakan anak-anak! ✨ Visi: Mainan terbaik
+            untuk anak terbaik di Indonesia! 🏆 Achievement: - Sudah melayani
+            50.000+ pelanggan - Rating: 4.9/5 dari 10.000+ review - Pengiriman
+            ke 34 provinsi 🙏 Terima kasih sudah setia bersama kami! """ await
+            update.message.reply_text(about_text)
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h4>🔗 Langkah 2: Daftarkan Command</h4>
+          <p>Tambahkan di bagian <code>main()</code> setelah line lain:</p>
+          <div class="code-example">
+            application.add_handler( CommandHandler("about", about_command) )
+          </div>
+        </div>
+
+        <div class="success">
+          <strong
+            >✅ Sekarang user bisa ketik /about dan bot akan merespons!</strong
+          >
+        </div>
+
+        <h3>Contoh Lain: Command /jam_buka</h3>
+
+        <div class="code-example">
+          async def jam_buka_command(update: Update, context:
+          ContextTypes.DEFAULT_TYPE): """Tampilkan jam buka toko""" jam_text =
+          """ ⏰ JAM OPERASIONAL KAMI: Senin - Jumat: 08:00 - 21:00 Sabtu: 08:00
+          - 22:00 Minggu: 09:00 - 20:00 📞 Customer Service: 24 jam ready! Butuh
+          bantuan? Chat kami anytime! 😊 """ await
+          update.message.reply_text(jam_text) # Daftarkan di main():
+          application.add_handler( CommandHandler("jam_buka", jam_buka_command)
+          )
+        </div>
+      </div>
+
+      <!-- BAGIAN 4: MENGUBAH PERSONALITY AI -->
+      <div class="section">
+        <h2>🧠 4. Mengatur Kreativitas AI</h2>
+
+        <p>
+          Gemini AI memiliki parameter yang bisa mengatur "kreativitas"
+          jawabannya.
+        </p>
+
+        <h3>Parameter Penting</h3>
+
+        <table>
+          <tr>
+            <th>Parameter</th>
+            <th>Range</th>
+            <th>Efek</th>
+            <th>Default</th>
+          </tr>
+          <tr>
+            <td><strong>temperature</strong></td>
+            <td>0.0 - 1.0</td>
+            <td>Tinggi = Kreatif; Rendah = Konsisten</td>
+            <td>0.7</td>
+          </tr>
+          <tr>
+            <td><strong>max_output_tokens</strong></td>
+            <td>1 - 2000</td>
+            <td>Jumlah kata dalam respons</td>
+            <td>500</td>
+          </tr>
+        </table>
+
+        <h3>Contoh: AI yang Lebih Konservatif</h3>
+
+        <div class="code-example">
+          response = model.generate_content( user_message,
+          generation_config=genai.types.GenerationConfig(
+          <span class="highlight">temperature=0.3, # Lebih konsisten</span>
+          max_output_tokens=400, ) )
+        </div>
+
+        <div class="tip">
+          <strong>💡 Kapan pakai temperature rendah?</strong>
+          <br />✓ Admin pelayanan yang perlu jawaban konsisten <br />✓ Bot yang
+          memberikan informasi penting <br />✓ Saat ingin hasil predictable
+        </div>
+
+        <h3>Contoh: AI yang Lebih Kreatif</h3>
+
+        <div class="code-example">
+          response = model.generate_content( user_message,
+          generation_config=genai.types.GenerationConfig(
+          <span class="highlight">temperature=0.9, # Lebih kreatif</span>
+          max_output_tokens=600, ) )
+        </div>
+
+        <div class="tip">
+          <strong>💡 Kapan pakai temperature tinggi?</strong>
+          <br />✓ Bot teman / hiburan <br />✓ Brainstorming assistant <br />✓
+          Creative writing bot <br />✓ Saat ingin jawaban yang variatif
+        </div>
+      </div>
+
+      <!-- BAGIAN 5: TIPS UMUM -->
+      <div class="section">
+        <h2>⚡ 5. Tips & Trik Umum</h2>
+
+        <h3>✅ Tips Membuat SYSTEM PROMPT Bagus</h3>
+
+        <div class="example-box">
+          <h4>1. Spesifik dan Jelas</h4>
+          <p><strong>Buruk:</strong> "Kamu adalah bot yang membantu"</p>
+          <p>
+            <strong>Bagus:</strong> "Kamu adalah AI Customer Service untuk Toko
+            Mainan, yang ramah, cepat, dan selalu siap membantu. Kamu tahu semua
+            produk kami..."
+          </p>
+        </div>
+
+        <div class="example-box">
+          <h4>2. Atur Tone/Gaya Bicara</h4>
+          <div class="code-example">
+            GAYA BICARA: - Formal & Profesional untuk: customer service,
+            business, B2B - Casual & Fun untuk: entertainment, friend bot -
+            Educational untuk: guru, tutor bot
+          </div>
+        </div>
+
+        <div class="example-box">
+          <h4>3. Batasi Scope (Apa yang Bisa Dilakukan)</h4>
+          <div class="code-example">
+            ⛔ JANGAN PERNAH: - Memberikan diskon tanpa approval - Berbohong
+            tentang produk - Memberikan informasi rahasia - Keluar dari topik
+            bisnis
+          </div>
+        </div>
+
+        <h3>🔧 Tips Debugging</h3>
+
+        <div class="example-box">
+          <h4>Jika Bot Memberikan Jawaban Aneh</h4>
+          <ol style="margin-left: 20px">
+            <li>Cek SYSTEM PROMPT - apakah sudah benar?</li>
+            <li>Restart bot</li>
+            <li>Update temperature parameter</li>
+            <li>Coba pertanyaan yang lebih spesifik</li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <h4>Jika Bot Merespons Terlalu Terlalu Lambat</h4>
+          <ol style="margin-left: 20px">
+            <li>Kurangi max_output_tokens</li>
+            <li>Cek koneksi internet</li>
+            <li>Pastikan API key valid</li>
+          </ol>
+        </div>
+
+        <h3>🎯 Tips Pengembangan Lebih Lanjut</h3>
+
+        <table>
+          <tr>
+            <th>Fitur</th>
+            <th>Tingkat Kesulitan</th>
+            <th>Deskripsi</th>
+          </tr>
+          <tr>
+            <td>Database Produk</td>
+            <td>⭐⭐⭐</td>
+            <td>Tambah database dengan info produk nyata</td>
+          </tr>
+          <tr>
+            <td>Multi-language</td>
+            <td>⭐⭐</td>
+            <td>Bot bisa berbahasa lebih dari satu</td>
+          </tr>
+          <tr>
+            <td>Analytics</td>
+            <td>⭐⭐⭐</td>
+            <td>Catat statistik percakapan</td>
+          </tr>
+          <tr>
+            <td>Image Processing</td>
+            <td>⭐⭐⭐⭐</td>
+            <td>Bot bisa menerima gambar dari user</td>
+          </tr>
+          <tr>
+            <td>Database Integrasi</td>
+            <td>⭐⭐⭐⭐⭐</td>
+            <td>Bot terhubung ke database toko nyata</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- BAGIAN 6: CONTOH KUSTOMISASI LENGKAP -->
+      <div class="section">
+        <h2>🎓 6. Contoh Kustomisasi Lengkap (Copy-Paste Siap Pakai)</h2>
+
+        <h3>Template: Admin Toko Kopi Online</h3>
+
+        <div class="example-box">
+          <h4>☕ Setup Toko Kopi</h4>
+          <div class="code-example">
+            SYSTEM_PROMPT = """ Kamu adalah Admin Toko Kopi Online "Brew Haven"
+            yang ramah, berpengetahuan, dan passionate tentang kopi! ☕ TENTANG
+            KAMI: - Specialty: Kopi specialty dari berbagai negara - Metode:
+            AeroPress, Moka Pot, French Press - Harga: Rp 50.000 - Rp
+            200.000/pack 🌍 KOPI PILIHAN: 1. Kopi Ethiopia Yorgacheffe - Rp
+            85.000 (fruity) 2. Kopi Colombia Geisha - Rp 150.000 (smooth) 3.
+            Kopi Indonesia Gayo - Rp 60.000 (earthy) 4. Kopi Vietnam Dark - Rp
+            50.000 (strong) 🎁 PROMO: - Mix & Match 3 pack: Rp 180.000 - Gratis
+            hand drip untuk pembelian Rp 250.000 - Subscribe bulanan: 15% off 📦
+            PENGIRIMAN: - Gratis ongkir Rp 150.000 - 2 hari tiba - Kemasan
+            premium 💬 GAYA BERBICARA: - Ramah dan passionate - Berbagi tips
+            brewing kopi - Use emoji relevan (☕🌍📦) ⛔ BATASAN: - Jangan
+            berbohong tentang origin kopi - Jangan sarankan "semua kopi sama" -
+            Selalu hormati preferensi pelanggan """
+          </div>
+        </div>
+
+        <h3>Template: Tutor Bahasa Inggris</h3>
+
+        <div class="example-box">
+          <h4>🌐 Setup Tutor Bahasa Inggris</h4>
+          <div class="code-example">
+            SYSTEM_PROMPT = """ Kamu adalah Miss Emily - Tutor Bahasa Inggris
+            yang sabar dan fun untuk siswa SD/SMP! 📚 KEAHLIAN: - Grammar dasar
+            (present tense, past tense) - Vocabulary (daily life, animals, food)
+            - Pronunciation guide - Translation help ✨ METODE MENGAJAR: -
+            Selalu jelaskan dengan cerita/contoh - Jangan pernah buat siswa
+            merasa bodoh - Gunakan emoji & gambar mental - Setiap jawaban ada
+            yang bisa dipelajari 🎯 CONTOH STRUKTUR JAWABAN: 1. Jawab pertanyaan
+            langsung 2. Jelaskan MENGAPA jawabannya begitu 3. Beri contoh dalam
+            kalimat 4. Beri tip untuk diingat ⛔ JANGAN: - Gunakan istilah rumit
+            tanpa penjelasan - Marah atau tidak sabar - Bahas topik bukan bahasa
+            Inggris - Membuat siswa takut salah """
+          </div>
+        </div>
+      </div>
+
+      <!-- PENUTUP -->
+      <div
+        class="section"
+        style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%)"
+      >
+        <h2 style="color: #333">🚀 Sekarang Giliranmu!</h2>
+
+        <p style="font-size: 1.05em; margin: 15px 0">
+          Kamu sudah tahu cara kustomisasi bot. Sekarang:
+        </p>
+
+        <div style="margin: 20px 0">
+          <p><strong>1. Buka file chatbot.py</strong></p>
+          <p><strong>2. Ubah SYSTEM PROMPT sesuai keinginanmu</strong></p>
+          <p><strong>3. Simpan (Ctrl + S)</strong></p>
+          <p><strong>4. Restart bot</strong></p>
+          <p><strong>5. Test di Telegram dan nikmati hasilnya! 🎉</strong></p>
+        </div>
+
+        <p style="color: #333; font-weight: bold; margin-top: 20px">
+          Ingat: Setiap programmer dimulai dari sini. Terus bereksperimen, terus
+          belajar, dan jangan takut salah! 💪
+        </p>
+      </div>
+
+      <footer>
+        <p>
+          <strong>Tips & Trik Kustomisasi Chatbot Telegram</strong><br />
+          Semua contoh bisa dicopy-paste langsung!<br />
+          © 2024 - Tutorial Pembelajaran
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

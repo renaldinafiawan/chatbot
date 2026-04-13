@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⚡ QUICK START - Mulai 5 Menit!</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        padding: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 4px solid #667eea;
+        padding-bottom: 20px;
+      }
+
+      h1 {
+        color: #667eea;
+        font-size: 2.2em;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: #666;
+        font-size: 1em;
+      }
+
+      .checklist {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 30px;
+        margin: 20px 0;
+      }
+
+      .checklist-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 15px;
+        margin: 10px 0;
+        background: white;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+        transition: transform 0.2s;
+      }
+
+      .checklist-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 2px 10px rgba(102, 126, 234, 0.1);
+      }
+
+      .checkbox {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        border: 2px solid #667eea;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        font-weight: bold;
+        color: white;
+        background: white;
+        cursor: pointer;
+      }
+
+      .checklist-item.completed .checkbox {
+        background: #667eea;
+        content: "✓";
+      }
+
+      .checklist-item.completed {
+        opacity: 0.7;
+      }
+
+      .checklist-content {
+        flex: 1;
+      }
+
+      .checklist-content h3 {
+        color: #667eea;
+        margin-bottom: 5px;
+        font-size: 1.1em;
+      }
+
+      .checklist-content p {
+        color: #666;
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+
+      .code {
+        background: #2d2d2d;
+        color: #f8f8f2;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-family: "Courier New", monospace;
+        font-size: 0.9em;
+        overflow-x: auto;
+        word-break: break-all;
+      }
+
+      .button {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 5px;
+        text-decoration: none;
+        margin: 15px 0;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-size: 1em;
+        font-weight: bold;
+      }
+
+      .button:hover {
+        background: #764ba2;
+      }
+
+      .success {
+        background: #d4edda;
+        border-left: 4px solid #28a745;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 5px;
+        color: #155724;
+      }
+
+      .warning {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 5px;
+        color: #856404;
+      }
+
+      .phase {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin: 20px 0 10px 0;
+        font-weight: bold;
+        font-size: 1.1em;
+      }
+
+      .time-estimate {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        margin-left: 10px;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 2px solid #ddd;
+        color: #999;
+        font-size: 0.95em;
+      }
+
+      .progress {
+        width: 100%;
+        height: 8px;
+        background: #e0e0e0;
+        border-radius: 10px;
+        margin: 20px 0;
+        overflow: hidden;
+      }
+
+      .progress-bar {
+        height: 100%;
+        background: #667eea;
+        width: 0%;
+        transition: width 0.3s;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 20px;
+        }
+
+        h1 {
+          font-size: 1.8em;
+        }
+
+        .checklist-item {
+          padding: 12px;
+        }
+
+        .checkbox {
+          width: 25px;
+          height: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>⚡ QUICK START</h1>
+        <p class="subtitle">Buat Chatbot Telegram dalam 15 Menit!</p>
+      </header>
+
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- FASE 1: PERSIAPAN -->
+      <div class="phase">🛠️ FASE 1: PERSIAPAN (5 Menit)</div>
+
+      <div class="checklist">
+        <!-- Checklist 1 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">1</div>
+          <div class="checklist-content">
+            <h3>Download Python</h3>
+            <p>Buka: <strong>python.org</strong></p>
+            <p>Klik "Downloads" → Download versi 3.11+</p>
+            <p style="color: #d32f2f; font-weight: bold">
+              ⚠️ PENTING: Centang "Add Python to PATH"!
+            </p>
+            <button
+              class="button"
+              onclick="
+                event.stopPropagation();
+                window.open('https://www.python.org', '_blank');
+              "
+            >
+              Buka Python.org
+            </button>
+          </div>
+        </div>
+
+        <!-- Checklist 2 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">2</div>
+          <div class="checklist-content">
+            <h3>Download VS Code (Optional tapi Recommended)</h3>
+            <p>Buka: <strong>code.visualstudio.com</strong></p>
+            <p>Download dan install seperti program biasa</p>
+            <button
+              class="button"
+              onclick="
+                event.stopPropagation();
+                window.open('https://code.visualstudio.com', '_blank');
+              "
+            >
+              Buka VS Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Checklist 3 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">3</div>
+          <div class="checklist-content">
+            <h3>Install Telegram</h3>
+            <p>Download Telegram di ponsel atau komputer (GRATIS)</p>
+            <p>Atau gunakan: <strong>web.telegram.org</strong></p>
+          </div>
+        </div>
+
+        <!-- Checklist 4 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">4</div>
+          <div class="checklist-content">
+            <h3>Verifikasi Python Terinstall</h3>
+            <p>Buka Command Prompt (Windows + R, ketik: cmd)</p>
+            <div class="code">python --version</div>
+            <p>Harus keluar: "Python 3.11.x" atau lebih tinggi ✓</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 2: SETUP TELEGRAM BOT -->
+      <div class="phase">🤖 FASE 2: BUAT BOT DI TELEGRAM (5 Menit)</div>
+
+      <div class="checklist">
+        <!-- Checklist 5 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">1</div>
+          <div class="checklist-content">
+            <h3>Cari @BotFather di Telegram</h3>
+            <p>Buka Telegram → Cari "@BotFather" → Klik</p>
+            <p>
+              <strong>BotFather</strong> adalah robot resmi untuk membuat bot
+            </p>
+          </div>
+        </div>
+
+        <!-- Checklist 6 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">2</div>
+          <div class="checklist-content">
+            <h3>Mulai Chat</h3>
+            <p>Ketik: <strong>/start</strong></p>
+            <p>Tunggu BotFather merespons</p>
+          </div>
+        </div>
+
+        <!-- Checklist 7 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">3</div>
+          <div class="checklist-content">
+            <h3>Buat Bot Baru</h3>
+            <p>Ketik command: <strong>/newbot</strong></p>
+          </div>
+        </div>
+
+        <!-- Checklist 8 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">4</div>
+          <div class="checklist-content">
+            <h3>Pilih Nama Bot</h3>
+            <p>BotFather akan bertanya nama bot kamu</p>
+            <p>
+              Jawab dengan nama unik (contoh: "TokoPayuMyBot", "AdminBayiBot")
+            </p>
+            <p style="color: #d32f2f">⚠️ Nama harus berakhir dengan "Bot"!</p>
+          </div>
+        </div>
+
+        <!-- Checklist 9 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">5</div>
+          <div class="checklist-content">
+            <h3>Salin TOKEN</h3>
+            <p>BotFather akan memberikan TOKEN panjang seperti ini:</p>
+            <div class="code" style="word-wrap: break-word">
+              123456789:ABCdefGHIjklmnoPQRstuvWXYZ_1234567890
+            </div>
+            <p style="font-weight: bold; color: #d32f2f">
+              ⚠️ COPY dan SIMPAN TOKEN INI!
+            </p>
+            <p>Token ini seperti password bot - sangat penting!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 3: SETUP KODE -->
+      <div class="phase">💻 FASE 3: SETUP KODE (3 Menit)</div>
+
+      <div class="checklist">
+        <!-- Checklist 10 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">1</div>
+          <div class="checklist-content">
+            <h3>Buka File chatbot.py</h3>
+            <p>Gunakan VS Code atau text editor lain</p>
+            <p>Buka file: <strong>chatbot.py</strong> dari folder project</p>
+          </div>
+        </div>
+
+        <!-- Checklist 11 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">2</div>
+          <div class="checklist-content">
+            <h3>Ganti TOKEN</h3>
+            <p>Cari baris ini:</p>
+            <div class="code">
+              TOKEN_TELEGRAM = "MASUKKAN_TOKEN_KAMU_DARI_BOTFATHER_DI_SINI"
+            </div>
+            <p>Ganti dengan TOKEN kamu dari BotFather:</p>
+            <div class="code" style="word-wrap: break-word">
+              TOKEN_TELEGRAM = "123456789:ABCdefGHIjklmnoPQRstuvWXYZ_1234567890"
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist 12 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">3</div>
+          <div class="checklist-content">
+            <h3>Simpan File</h3>
+            <p>Tekan: <strong>Ctrl + S</strong></p>
+            <p>Atau: Menu → Save</p>
+          </div>
+        </div>
+
+        <!-- Checklist 13 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">4</div>
+          <div class="checklist-content">
+            <h3>Install Library Python</h3>
+            <p>Buka Command Prompt dan masuk ke folder project:</p>
+            <div class="code">cd Desktop\ChatbotBayi</div>
+            <p>Jalankan:</p>
+            <div class="code">pip install -r requirements.txt</div>
+            <p>Tunggu sampai selesai (2-3 menit) ✓</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 4: JALANKAN BOT -->
+      <div class="phase">🚀 FASE 4: JALANKAN BOT (2 Menit)</div>
+
+      <div class="checklist">
+        <!-- Checklist 14 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">1</div>
+          <div class="checklist-content">
+            <h3>Buka Command Prompt</h3>
+            <p>Tekan: <strong>Windows + R</strong></p>
+            <p>Ketik: <strong>cmd</strong> → Enter</p>
+          </div>
+        </div>
+
+        <!-- Checklist 15 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">2</div>
+          <div class="checklist-content">
+            <h3>Masuk ke Folder Project</h3>
+            <p>Ketik:</p>
+            <div class="code">cd Desktop\ChatbotBayi</div>
+            <p>(Sesuaikan dengan lokasi folder kamu)</p>
+          </div>
+        </div>
+
+        <!-- Checklist 16 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">3</div>
+          <div class="checklist-content">
+            <h3>Jalankan Bot!</h3>
+            <p>Ketik:</p>
+            <div class="code">python chatbot.py</div>
+            <p>Tekan Enter dan tunggu!</p>
+          </div>
+        </div>
+
+        <!-- Checklist 17 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">4</div>
+          <div class="checklist-content">
+            <h3>Tunggu Konfirmasi</h3>
+            <p>Harus muncul pesan:</p>
+            <div class="code">
+              ✅ Bot berhasil dijalankan! 🤖 Bot sedang menunggu pesan...
+            </div>
+            <p style="color: #28a745; font-weight: bold">
+              ✅ JIKA MUNCUL INI = BOT SUDAH JALAN!
+            </p>
+            <p style="color: #d32f2f">⚠️ JANGAN TUTUP COMMAND PROMPT!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 5: TEST -->
+      <div class="phase">✅ FASE 5: TEST BOT DI TELEGRAM (1 Menit)</div>
+
+      <div class="checklist">
+        <!-- Checklist 18 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">1</div>
+          <div class="checklist-content">
+            <h3>Buka Telegram</h3>
+            <p>Buka aplikasi Telegram</p>
+          </div>
+        </div>
+
+        <!-- Checklist 19 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">2</div>
+          <div class="checklist-content">
+            <h3>Cari Bot Kamu</h3>
+            <p>Ketik nama bot yang kamu buat (contoh: "AdminBayiBot")</p>
+            <p>Klik untuk membuka</p>
+          </div>
+        </div>
+
+        <!-- Checklist 20 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">3</div>
+          <div class="checklist-content">
+            <h3>Klik START / Test Bot</h3>
+            <p>Klik tombol "START" atau ketik: <strong>/start</strong></p>
+            <p>Bot akan memberikan pesan sambutan</p>
+          </div>
+        </div>
+
+        <!-- Checklist 21 -->
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="checkbox">4</div>
+          <div class="checklist-content">
+            <h3>Tanya Bot Sesuatu!</h3>
+            <p>Coba ketik pertanyaan:</p>
+            <div class="code">Halo, produk apa saja yang dijual?</div>
+            <div class="code">Berapa harga popok bayi?</div>
+            <div class="code">Ada promo?</div>
+            <p style="color: #28a745; font-weight: bold">
+              ✅ Jika bot menjawab = SELAMAT! BOT BERHASIL! 🎉
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="success" style="margin-top: 30px">
+        <h3>🎉 SELAMAT! BOT KAMU SUDAH JALAN!</h3>
+        <p>
+          Kamu sudah berhasil membuat chatbot dengan Artificial Intelligence!
+        </p>
+        <p style="margin-top: 10px">
+          <strong>Langkah Selanjutnya:</strong>
+          <br />✓ Baca file tutorial_chatbot.html untuk dokumentasi lengkap
+          <br />✓ Ubah karakter bot sesuai keinginan (buka file chatbot.py)
+          <br />✓ Bagikan bot ke teman dan keluarga!
+        </p>
+      </div>
+
+      <!-- TROUBLESHOOTING QUICK -->
+      <div class="warning">
+        <h3>❌ Jika Ada Error?</h3>
+        <p>
+          <strong>Bot tidak merespons:</strong> Pastikan Command Prompt masih
+          membuka chatbot.py, restart bot
+        </p>
+        <p>
+          <strong>Error "No module":</strong> Jalankan: pip install
+          python-telegram-bot google-generativeai
+        </p>
+        <p>
+          <strong>Error TOKEN:</strong> Periksa kembali TOKEN dari BotFather,
+          pastikan tidak ada spasi
+        </p>
+        <p>
+          <strong>Python tidak ketemu:</strong> Reinstall Python, pastikan
+          centang "Add to PATH"
+        </p>
+        <p style="margin-top: 15px">
+          <strong>💡 Tips:</strong> Copy error message, cari di Google 🔍
+        </p>
+      </div>
+
+      <footer>
+        <p>Dibuat untuk belajar pemrograman dan AI</p>
+        <p>Semua tools digunakan 100% GRATIS! 🎉</p>
+        <p>© 2024 - Tutorial Chatbot Telegram</p>
+      </footer>
+    </div>
+
+    <script>
+      function toggleCheck(element) {
+        element.classList.toggle("completed");
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const total = document.querySelectorAll(".checklist-item").length;
+        const completed = document.querySelectorAll(
+          ".checklist-item.completed",
+        ).length;
+        const percentage = (completed / total) * 100;
+        document.getElementById("progressBar").style.width = percentage + "%";
+      }
+
+      // Auto-save progress to localStorage
+      document.querySelectorAll(".checklist-item").forEach((item, index) => {
+        if (localStorage.getItem(`checklist-${index}`) === "completed") {
+          item.classList.add("completed");
+        }
+        item.addEventListener("click", () => {
+          const status = item.classList.contains("completed")
+            ? "completed"
+            : "uncompleted";
+          localStorage.setItem(`checklist-${index}`, status);
+        });
+      });
+
+      // Update progress on load
+      updateProgress();
+    </script>
+  </body>
+</html>

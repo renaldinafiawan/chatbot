@@ -1,0 +1,220 @@
+================================================================================
+🤖 CHATBOT TELEGRAM DENGAN GEMINI AI - PANDUAN CEPAT UNTUK DICETAK
+================================================================================
+
+📌 PERSIAPAN (Cek Semua):
+☐ Laptop/Komputer sudah siap
+☐ Internet stabil  
+☐ Punya akun Telegram
+☐ Punya akun Google (untuk Gemini)
+
+================================================================================
+STEP 1: INSTALL SOFTWARE (10 menit)
+================================================================================
+
+1. Download Python (python.org/downloads)
+   ☐ Download versi 3.11 atau lebih baru
+   ☐ PENTING: Saat install, CENTANG "Add Python to PATH"
+   ☐ Verifikasi: Buka CMD, ketik "python --version"
+   ☐ Harus keluar: "Python 3.11.x" atau lebih tinggi
+
+2. Download VS Code (Optional tapi Recommended)
+   ☐ Download dari code.visualstudio.com
+   ☐ Install seperti aplikasi biasa
+
+3. Download Telegram (Jika belum)
+   ☐ Download dari App Store / Play Store
+   ☐ Atau gunakan web.telegram.org
+
+================================================================================
+STEP 2: BUAT BOT DI TELEGRAM (5 menit)
+================================================================================
+
+1. Buka Telegram
+2. Cari bot: @BotFather
+3. Ketik: /start
+4. Ketik: /newbot
+5. Pilih nama bot (misal: "AdminBayiBot2025") - HARUS BERAKHIR "bot"
+6. TUNGGU REPLY dari @BotFather dengan TOKEN
+7. COPY TOKEN INI:
+   ┌─────────────────────────────────────────────────────────────┐
+   │ TOKEN: ________________________________                      │
+   └─────────────────────────────────────────────────────────────┘
+
+================================================================================
+STEP 3: SETUP CODE (5 menit)
+================================================================================
+
+1. Buka file: chatbot.py
+2. Cari baris: TOKEN_TELEGRAM = "MASUKKAN_TOKEN_KAMU_DARI_BOTFATHER_DI_SINI"
+3. Ganti dengan TOKEN yang dari @BotFather
+4. SIMPAN file (Ctrl + S)
+
+Contoh:
+   SEBELUM: TOKEN_TELEGRAM = "MASUKKAN_TOKEN_KAMU_DARI_BOTFATHER_DI_SINI"
+   SESUDAH: TOKEN_TELEGRAM = "123456789:ABCdefGHIjklmnoPQRstuvWXYZ_1234567890"
+
+================================================================================
+STEP 4: INSTALL LIBRARY PYTHON (5 menit)
+================================================================================
+
+1. Buka Command Prompt (Windows + R, ketik cmd)
+2. Masuk ke folder project:
+   cd Desktop\ChatbotBayi
+
+3. Jalankan:
+   pip install -r requirements.txt
+
+4. Tunggu sampai: "Successfully installed..."
+
+================================================================================
+STEP 5: JALANKAN BOT (2 menit)
+================================================================================
+
+1. Buka Command Prompt
+2. Masuk ke folder:
+   cd Desktop\ChatbotBayi
+
+3. Jalankan:
+   python chatbot.py
+
+4. Tunggu sampai muncul:
+   ✅ Bot berhasil dijalankan!
+   🤖 Bot sedang menunggu pesan...
+
+5. JANGAN TUTUP COMMAND PROMPT! Bot harus tetap running!
+
+================================================================================
+STEP 6: TEST BOT DI TELEGRAM (5 menit)
+================================================================================
+
+1. Buka Telegram
+2. Cari bot kamu (nama yang dibuat di BotFather)
+3. Klik dan buka
+4. Klik "START" atau ketik /start
+5. Bot akan kasih pesan sambutan
+6. Coba tanya:
+   - "Halo, siapa nama kamu?"
+   - "Produk apa yang dijual?"
+   - "Berapa harga popok bayi?"
+   - "Ada promo apa?"
+
+7. JIKA BOT MENJAWAB = ✅ BERHASIL! 🎉
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+❌ Bot tidak merespons:
+   ✓ Pastikan Command Prompt masih berjalan
+   ✓ Lihat di CMD apakah ada error message
+   ✓ Restart bot (tutup dan jalankan lagi)
+
+❌ Error "ModuleNotFoundError":
+   ✓ Install library: pip install python-telegram-bot google-generativeai
+
+❌ Error "Invalid token provided":
+   ✓ Cek TOKEN di chatbot.py
+   ✓ Pastikan tidak ada spasi sebelum/sesudah TOKEN
+   ✓ Re-copy TOKEN dari @BotFather
+
+❌ "python: command not found":
+   ✓ Python belum terinstall atau tidak ada di PATH
+   ✓ Reinstall Python, CENTANG "Add Python to PATH"
+
+================================================================================
+TIPS MODIFIKASI (Setelah Bot Jalan)
+================================================================================
+
+🎨 Mengubah Karakter Bot:
+   1. Buka chatbot.py
+   2. Cari: SYSTEM_PROMPT = """..."""
+   3. Ubah teks sesuai keinginan (ganti "toko bayi" dengan apa pun)
+   4. Simpan (Ctrl + S)
+   5. Restart bot
+   6. Bot akan punya karakter baru!
+
+✨ Menambah Command Baru:
+   1. Cari fungsi `promo_command` sebagai template
+   2. Buat fungsi baru: `async def hadiah(update, context)`
+   3. Daftarkan di main(): `application.add_handler(CommandHandler("hadiah", hadiah))`
+   4. Restart bot
+
+================================================================================
+FILE-FILE PENTING
+================================================================================
+
+chatbot.py          = Kode program utama (jantung bot)
+requirements.txt    = Daftar library yang perlu
+config.txt          = File konfigurasi (opsional)
+README.md           = Dokumentasi teknis
+index.html          = Dashboard utama
+tutorial_chatbot.html = Tutorial lengkap
+
+================================================================================
+LINKS PENTING
+================================================================================
+
+Python:              https://www.python.org
+VS Code:             https://code.visualstudio.com
+Telegram:            https://web.telegram.org
+@BotFather:          Di Telegram (cari @BotFather)
+Gemini AI:           https://ai.google.dev
+
+================================================================================
+CATATAN PENTING
+================================================================================
+
+✅ Semua tools GRATIS! Tidak perlu bayar apapun!
+
+✅ Bot harus tetap jalan di Command Prompt untuk menerima pesan.
+   Jika tutup CMD = Bot offline.
+
+✅ Jangan bagikan TOKEN ke orang lain! TOKEN adalah password bot.
+
+✅ Setiap kali edit chatbot.py, harus restart bot.
+
+✅ Bot bisa di-test berkali-kali tanpa khawatir.
+
+✅ Tidak ada limit berapa banyak tanya ke bot (gratis unlimited!).
+
+================================================================================
+CHECKLIST FINAL
+================================================================================
+
+☐ Python terinstall dengan benar
+☐ Bot sudah dibuat di @BotFather
+☐ TOKEN sudah tersimpan di chatbot.py
+☐ Library Python sudah terinstall (pip install -r requirements.txt)
+☐ Bot sudah dijalankan (python chatbot.py)
+☐ Bot merespons di Telegram
+☐ Selamat! Kamu sudah jadi programmer! 🎉
+
+================================================================================
+LANJUTAN (Setelah Berhasil)
+================================================================================
+
+1. Baca TIPS_KUSTOMISASI.html untuk modifikasi lanjutan
+2. Ubah karakter bot sesuai keinginan
+3. Share bot ke teman dan keluarga
+4. Belajar Python lebih lanjut di YouTube/Course Online
+5. Coba buat bot untuk kebutuhan lain (toko, sekolah, dll)
+
+================================================================================
+REMEMBER
+================================================================================
+
+"Setiap programmer profesional di perusahaan besar pernah memulai dari sini -
+dengan project sederhana, banyak error, dan terus belajar.
+
+Terus bereksperimen, terus belajar, dan jangan takut untuk membuat kesalahan
+karena dari kesalahan kita belajar!
+
+Selamat belajar! 🚀"
+
+================================================================================
+Versi: 1.0
+Dibuat untuk: SD Kelas 4+
+Status: SIAP PAKAI ✅
+Durasi: ~30 menit (dari 0 sampai bot jalan)
+================================================================================
